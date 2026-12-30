@@ -3,34 +3,26 @@ services:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
-      target: development
-    container_name: finance-api
-    restart: always
-    ports:
-      - "${PORT:-3000}:${PORT:-3000}"
+      target: production
+    restart: unless-stopped
     env_file:
       - .env
-    volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules
-      - /usr/src/app/apps/api/node_modules
+    environment:
+      CORS_ORIGIN: http://${SERVER_HOST}:${WEB_HOST_PORT}
+    ports:
+      - "${API_HOST_PORT}:${PORT:-3000}"
 
   web:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-      target: development
-    container_name: finance-web
-    restart: always
-    ports:
-      - "3001:3000"
+      target: production
+      args:
+        NEXT_PUBLIC_API_URL: http://${SERVER_HOST}:${API_HOST_PORT}/api
+    restart: unless-stopped
     environment:
       PORT: 3000
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000/api}
-    volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules
-      - /usr/src/app/apps/web/.next
-      - /usr/src/app/apps/web/node_modules
+    ports:
+      - "${WEB_HOST_PORT}:3000"
     depends_on:
       - api
