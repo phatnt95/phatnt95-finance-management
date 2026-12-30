@@ -1,0 +1,111 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum WalletType {
+  CASH
+  BANK
+  E_WALLET
+  CREDIT_CARD
+}
+
+enum CategoryType {
+  INCOME
+  EXPENSE
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+  TRANSFER
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  password      String
+  displayName   String
+  refreshTokens RefreshToken[]
+  wallets       Wallet[]
+  categories    Category[]
+  transactions  Transaction[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  isRevoked Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Wallet {
+  id                   String        @id @default(uuid())
+  userId               String
+  user                 User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name                 String
+  type                 WalletType
+  initialBalance       BigInt        @default(0)
+  balance              BigInt        @default(0)
+  icon                 String?
+  color                String?
+  archived             Boolean       @default(false)
+  transactions         Transaction[] @relation("WalletTransactions")
+  transferTransactions Transaction[] @relation("TransferDestinationTransactions")
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([userId, archived])
+}
+
+model Category {
+  id           String        @id @default(uuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  type         CategoryType
+  icon         String?
+  color        String?
+  isDefault    Boolean       @default(false)
+  archived     Boolean       @default(false)
+  transactions Transaction[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([userId, name, type])
+  @@index([userId, type, archived])
+}
+
+model Transaction {
+  id         String          @id @default(uuid())
+  userId     String
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type       TransactionType
+  amount     BigInt
+  walletId   String
+  wallet     Wallet          @relation("WalletTransactions", fields: [walletId], references: [id], onDelete: Restrict)
+  toWalletId String?
+  toWallet   Wallet?         @relation("TransferDestinationTransactions", fields: [toWalletId], references: [id], onDelete: Restrict)
+  categoryId String?
+  category   Category?       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  note       String?
+  occurredAt DateTime        @default(now())
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@index([userId, occurredAt])
+  @@index([walletId])
+  @@index([toWalletId])
+  @@index([categoryId])
+}
