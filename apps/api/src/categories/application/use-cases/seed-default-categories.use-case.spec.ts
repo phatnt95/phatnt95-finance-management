@@ -29,17 +29,25 @@ describe('SeedDefaultCategoriesUseCase', () => {
     useCase = module.get<SeedDefaultCategoriesUseCase>(SeedDefaultCategoriesUseCase);
   });
 
-  it('should seed 12 default categories (8 EXPENSE, 4 INCOME) for user', async () => {
-    categoryRepoMock.createMany.mockResolvedValue(12);
+  it('should seed 16 default categories (12 EXPENSE, 4 INCOME) for user', async () => {
+    categoryRepoMock.createMany.mockResolvedValue(16);
 
     const count = await useCase.execute('user-1');
 
-    expect(count).toBe(12);
+    expect(count).toBe(16);
     expect(categoryRepoMock.createMany).toHaveBeenCalledTimes(1);
     const passedItems = categoryRepoMock.createMany.mock.calls[0][0];
-    expect(passedItems).toHaveLength(12);
-    expect(passedItems.filter((c) => c.type === CategoryType.EXPENSE)).toHaveLength(8);
+    expect(passedItems).toHaveLength(16);
+    expect(passedItems.filter((c) => c.type === CategoryType.EXPENSE)).toHaveLength(12);
     expect(passedItems.filter((c) => c.type === CategoryType.INCOME)).toHaveLength(4);
     expect(passedItems.every((c) => c.userId === 'user-1' && c.isDefault === true)).toBe(true);
+    expect(passedItems.map((c) => c.name)).toEqual(
+      expect.arrayContaining([
+        'Dịch vụ số',
+        'Hiếu hỷ',
+        'Tiết kiệm cho con',
+        'Trả nợ tín dụng',
+      ]),
+    );
   });
 });
