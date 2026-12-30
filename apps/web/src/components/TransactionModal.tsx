@@ -14,7 +14,7 @@ import {
 } from '@finance/shared-types';
 import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Loader2, X } from 'lucide-react';
 import { apiFetch, getErrorMessage } from '@/lib/api';
-import { formatCurrency, toLocalDateTimeInputValue } from '@/lib/format';
+import { formatCurrency, localDateInputToIso, toLocalDateInputValue } from '@/lib/format';
 import { DynamicIcon } from '@/lib/icons';
 
 const transactionSchema = z
@@ -30,7 +30,10 @@ const transactionSchema = z
     walletId: z.string().min(1, 'Vui lòng chọn ví'),
     toWalletId: z.string().optional(),
     categoryId: z.string().optional(),
-    occurredAt: z.string().min(1, 'Vui lòng chọn thời gian'),
+    occurredAt: z
+      .string()
+      .min(1, 'Vui lòng chọn ngày')
+      .refine((val) => localDateInputToIso(val) !== null, 'Ngày không hợp lệ'),
     note: z.string().max(500, 'Ghi chú tối đa 500 ký tự').optional(),
   })
   .superRefine((data, ctx) => {
@@ -105,7 +108,7 @@ export function TransactionModal({
       walletId: '',
       toWalletId: '',
       categoryId: '',
-      occurredAt: toLocalDateTimeInputValue(),
+      occurredAt: toLocalDateInputValue(),
       note: '',
     },
   });
@@ -132,7 +135,7 @@ export function TransactionModal({
         walletId: initialTransaction.walletId,
         toWalletId: initialTransaction.toWalletId ?? '',
         categoryId: initialTransaction.categoryId ?? '',
-        occurredAt: toLocalDateTimeInputValue(initialTransaction.occurredAt),
+        occurredAt: toLocalDateInputValue(initialTransaction.occurredAt),
         note: initialTransaction.note ?? '',
       });
     } else {
@@ -142,7 +145,7 @@ export function TransactionModal({
         walletId: defaultWalletId || activeWallets[0]?.id || '',
         toWalletId: '',
         categoryId: '',
-        occurredAt: toLocalDateTimeInputValue(),
+        occurredAt: toLocalDateInputValue(),
         note: '',
       });
     }
@@ -179,7 +182,10 @@ export function TransactionModal({
   const mutation = useMutation({
     mutationFn: async (values: TransactionFormValues) => {
       const parsedAmount = Number(values.amount);
-      const isoDate = new Date(values.occurredAt).toISOString();
+      const isoDate = localDateInputToIso(values.occurredAt);
+      if (!isoDate) {
+        throw new Error('Ngày không hợp lệ');
+      }
       const trimmedNote = values.note?.trim() ?? '';
 
       if (isEditing && initialTransaction) {
@@ -436,11 +442,11 @@ export function TransactionModal({
             {/* Occurred At */}
             <div>
               <label htmlFor="tx-occurred-at" className="block text-sm font-medium text-[#F8FAFC]">
-                Thời gian <span className="text-[#EF4444]">*</span>
+                Ngày giao dịch <span className="text-[#EF4444]">*</span>
               </label>
               <input
                 id="tx-occurred-at"
-                type="datetime-local"
+                type="date"
                 {...register('occurredAt')}
                 className="mt-1.5 block w-full rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
               />

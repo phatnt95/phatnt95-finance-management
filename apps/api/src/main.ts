@@ -68,8 +68,15 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('docs', app, document);
 
+  const serverHost = configService.get<string>('SERVER_HOST')?.trim() || 'localhost';
+  const apiHostPort = configService.get<string>('API_HOST_PORT')?.trim() || String(port);
+  const webHostPort = configService.get<string>('WEB_HOST_PORT')?.trim() || '3001';
+
   await app.listen(port);
-  logger.log(`API application started on port ${port} (API route: http://localhost:${port}/api)`);
-  logger.log(`Swagger documentation available at http://localhost:${port}/docs`);
+  logger.log(
+    `API application started on port ${port} (API route: http://${serverHost}:${apiHostPort}/api)`,
+  );
+  logger.log(`Swagger documentation available at http://${serverHost}:${apiHostPort}/docs`);
+  logger.log(`Web UI expected at http://${serverHost}:${webHostPort}`);
 }
 bootstrap();

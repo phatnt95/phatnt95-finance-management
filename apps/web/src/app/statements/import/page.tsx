@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { apiFetch, apiUpload, getErrorMessage } from '@/lib/api';
-import { formatCurrency, toLocalDateTimeInputValue } from '@/lib/format';
+import { formatCurrency, localDateInputToIso, toLocalDateInputValue } from '@/lib/format';
 
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
 
@@ -112,7 +112,7 @@ function StatementImportContent() {
           type: item.type,
           amount: String(item.amount),
           categoryId: item.suggestedCategoryId ?? '',
-          occurredAtLocal: toLocalDateTimeInputValue(item.occurredAt),
+          occurredAtLocal: toLocalDateInputValue(item.occurredAt),
           note: item.note,
           isPossibleDuplicate: item.isPossibleDuplicate,
         })),
@@ -141,15 +141,15 @@ function StatementImportContent() {
         if (!row.categoryId) {
           throw new Error(`Dòng #${index + 1}: Vui lòng chọn danh mục.`);
         }
-        const dateObj = new Date(row.occurredAtLocal);
-        if (Number.isNaN(dateObj.getTime())) {
-          throw new Error(`Dòng #${index + 1}: Ngày giờ không hợp lệ.`);
+        const isoDate = localDateInputToIso(row.occurredAtLocal);
+        if (!isoDate) {
+          throw new Error(`Dòng #${index + 1}: Ngày không hợp lệ.`);
         }
         return {
           type: row.type,
           amount: amountNum,
           categoryId: row.categoryId,
-          occurredAt: dateObj.toISOString(),
+          occurredAt: isoDate,
           note: row.note.trim() || null,
         };
       });
@@ -483,7 +483,7 @@ function StatementImportContent() {
                     <th className="px-3 py-3 w-32">Loại</th>
                     <th className="px-3 py-3 w-36">Số tiền (₫)</th>
                     <th className="px-3 py-3 w-48">Danh mục</th>
-                    <th className="px-3 py-3 w-48">Ngày giờ</th>
+                    <th className="px-3 py-3 w-48">Ngày</th>
                     <th className="px-3 py-3">Ghi chú</th>
                     <th className="px-3 py-3 w-32">Trạng thái</th>
                   </tr>
@@ -558,7 +558,7 @@ function StatementImportContent() {
 
                         <td className="px-3 py-2.5 align-middle">
                           <input
-                            type="datetime-local"
+                            type="date"
                             value={row.occurredAtLocal}
                             onChange={(e) => updateRow(row.id, { occurredAtLocal: e.target.value })}
                             className="w-full rounded-lg border border-[#334155] bg-[#222735] px-2.5 py-1.5 text-xs text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none"
