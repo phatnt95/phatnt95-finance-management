@@ -258,30 +258,30 @@ export function TransactionModal({
       aria-modal="true"
       aria-labelledby="transaction-modal-title"
     >
-      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#222735] border border-[#334155] p-5 sm:p-6 shadow-2xl">
+      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-card border border-border p-5 sm:p-6 shadow-2xl">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="transaction-modal-title" className="text-lg font-bold text-[#F8FAFC]">
+          <h2 id="transaction-modal-title" className="text-lg font-bold text-foreground">
             {isEditing ? 'Chỉnh sửa giao dịch' : 'Ghi giao dịch mới'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="cursor-pointer rounded-lg p-1.5 text-[#94A3B8] hover:bg-[#272F42] hover:text-[#F8FAFC] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+            className="cursor-pointer rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Type Tabs */}
-        <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[#0F172A] p-1 border border-[#334155]">
+        <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-background p-1 border border-border">
           <button
             type="button"
             onClick={() => handleTabChange(TransactionType.EXPENSE)}
-            className={`cursor-pointer flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+            className={`cursor-pointer flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
               selectedType === TransactionType.EXPENSE
-                ? 'bg-[#EF4444]/20 text-[#EF4444] border border-[#EF4444]/40'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                ? 'bg-destructive/15 text-destructive border border-destructive/40'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -290,10 +290,10 @@ export function TransactionModal({
           <button
             type="button"
             onClick={() => handleTabChange(TransactionType.INCOME)}
-            className={`cursor-pointer flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+            className={`cursor-pointer flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
               selectedType === TransactionType.INCOME
-                ? 'bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/40'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                ? 'bg-income/15 text-income border border-income/40'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <ArrowDownLeft className="h-4 w-4" aria-hidden="true" />
@@ -302,10 +302,10 @@ export function TransactionModal({
           <button
             type="button"
             onClick={() => handleTabChange(TransactionType.TRANSFER)}
-            className={`cursor-pointer flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+            className={`cursor-pointer flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs sm:text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
               selectedType === TransactionType.TRANSFER
-                ? 'bg-[#38BDF8]/20 text-[#38BDF8] border border-[#38BDF8]/40'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                ? 'bg-transfer/15 text-transfer border border-transfer/40'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
@@ -316,16 +316,16 @@ export function TransactionModal({
         {apiError && (
           <div
             role="alert"
-            className="mt-4 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#FCA5A5]"
+            className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
           >
             {apiError}
           </div>
         )}
 
         {activeWallets.length === 0 ? (
-          <div className="mt-5 rounded-xl border border-[#334155] bg-[#0F172A] p-4 text-sm text-[#94A3B8]">
+          <div className="mt-5 rounded-xl border border-border bg-background p-4 text-sm text-muted-foreground">
             Bạn chưa có ví nào đang hoạt động. Vui lòng tạo ví ở mục{' '}
-            <span className="font-semibold text-[#F59E0B]">Ví</span> trước khi ghi giao dịch.
+            <span className="font-semibold text-amber-600 dark:text-amber-400">Ví</span> trước khi ghi giao dịch.
           </div>
         ) : (
           <form
@@ -337,8 +337,8 @@ export function TransactionModal({
           >
             {/* Amount */}
             <div>
-              <label htmlFor="tx-amount" className="block text-sm font-medium text-[#F8FAFC]">
-                Số tiền (VND) <span className="text-[#EF4444]">*</span>
+              <label htmlFor="tx-amount" className="block text-sm font-medium text-foreground">
+                Số tiền (VND) <span className="text-destructive">*</span>
               </label>
               <input
                 id="tx-amount"
@@ -348,23 +348,23 @@ export function TransactionModal({
                 step={1}
                 placeholder="Ví dụ: 150000"
                 {...register('amount')}
-                className="mt-1.5 block w-full rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-base font-semibold text-[#F8FAFC] placeholder-[#64748B] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+                className="mt-1.5 block w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-base font-semibold text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
               />
               {errors.amount && (
-                <p className="mt-1 text-xs text-[#EF4444]">{errors.amount.message}</p>
+                <p className="mt-1 text-xs text-destructive">{errors.amount.message}</p>
               )}
             </div>
 
             {/* Wallet */}
             <div>
-              <label htmlFor="tx-wallet" className="block text-sm font-medium text-[#F8FAFC]">
+              <label htmlFor="tx-wallet" className="block text-sm font-medium text-foreground">
                 {selectedType === TransactionType.TRANSFER ? 'Ví nguồn' : 'Ví'}{' '}
-                <span className="text-[#EF4444]">*</span>
+                <span className="text-destructive">*</span>
               </label>
               <select
                 id="tx-wallet"
                 {...register('walletId')}
-                className="mt-1.5 block w-full cursor-pointer rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+                className="mt-1.5 block w-full cursor-pointer rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
               >
                 <option value="">-- Chọn ví --</option>
                 {activeWallets.map((w) => (
@@ -374,20 +374,20 @@ export function TransactionModal({
                 ))}
               </select>
               {errors.walletId && (
-                <p className="mt-1 text-xs text-[#EF4444]">{errors.walletId.message}</p>
+                <p className="mt-1 text-xs text-destructive">{errors.walletId.message}</p>
               )}
             </div>
 
             {/* Destination Wallet for TRANSFER, or Category for INCOME/EXPENSE */}
             {selectedType === TransactionType.TRANSFER ? (
               <div>
-                <label htmlFor="tx-to-wallet" className="block text-sm font-medium text-[#F8FAFC]">
-                  Ví đích <span className="text-[#EF4444]">*</span>
+                <label htmlFor="tx-to-wallet" className="block text-sm font-medium text-foreground">
+                  Ví đích <span className="text-destructive">*</span>
                 </label>
                 <select
                   id="tx-to-wallet"
                   {...register('toWalletId')}
-                  className="mt-1.5 block w-full cursor-pointer rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+                  className="mt-1.5 block w-full cursor-pointer rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
                 >
                   <option value="">-- Chọn ví đích --</option>
                   {activeWallets
@@ -399,13 +399,13 @@ export function TransactionModal({
                     ))}
                 </select>
                 {errors.toWalletId && (
-                  <p className="mt-1 text-xs text-[#EF4444]">{errors.toWalletId.message}</p>
+                  <p className="mt-1 text-xs text-destructive">{errors.toWalletId.message}</p>
                 )}
               </div>
             ) : (
               <div>
-                <label className="block text-sm font-medium text-[#F8FAFC]">
-                  Danh mục <span className="text-[#EF4444]">*</span>
+                <label className="block text-sm font-medium text-foreground">
+                  Danh mục <span className="text-destructive">*</span>
                 </label>
                 <div className="mt-1.5 grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-44 overflow-y-auto pr-1">
                   {filteredCategories.map((cat) => {
@@ -416,10 +416,10 @@ export function TransactionModal({
                         key={cat.id}
                         type="button"
                         onClick={() => setValue('categoryId', cat.id, { shouldValidate: true })}
-                        className={`cursor-pointer flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+                        className={`cursor-pointer flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
                           isSelected
-                            ? 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#F8FAFC]'
-                            : 'border-[#334155] bg-[#0F172A] text-[#94A3B8] hover:border-[#475569] hover:text-[#F8FAFC]'
+                            ? 'border-primary bg-amber-500/15 text-foreground'
+                            : 'border-border bg-background text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground'
                         }`}
                       >
                         <span
@@ -434,30 +434,30 @@ export function TransactionModal({
                   })}
                 </div>
                 {errors.categoryId && (
-                  <p className="mt-1 text-xs text-[#EF4444]">{errors.categoryId.message}</p>
+                  <p className="mt-1 text-xs text-destructive">{errors.categoryId.message}</p>
                 )}
               </div>
             )}
 
             {/* Occurred At */}
             <div>
-              <label htmlFor="tx-occurred-at" className="block text-sm font-medium text-[#F8FAFC]">
-                Ngày giao dịch <span className="text-[#EF4444]">*</span>
+              <label htmlFor="tx-occurred-at" className="block text-sm font-medium text-foreground">
+                Ngày giao dịch <span className="text-destructive">*</span>
               </label>
               <input
                 id="tx-occurred-at"
                 type="date"
                 {...register('occurredAt')}
-                className="mt-1.5 block w-full rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+                className="mt-1.5 block w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
               />
               {errors.occurredAt && (
-                <p className="mt-1 text-xs text-[#EF4444]">{errors.occurredAt.message}</p>
+                <p className="mt-1 text-xs text-destructive">{errors.occurredAt.message}</p>
               )}
             </div>
 
             {/* Note */}
             <div>
-              <label htmlFor="tx-note" className="block text-sm font-medium text-[#F8FAFC]">
+              <label htmlFor="tx-note" className="block text-sm font-medium text-foreground">
                 Ghi chú
               </label>
               <input
@@ -466,10 +466,10 @@ export function TransactionModal({
                 maxLength={500}
                 placeholder="Nhập ghi chú (tùy chọn)..."
                 {...register('note')}
-                className="mt-1.5 block w-full rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+                className="mt-1.5 block w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
               />
               {errors.note && (
-                <p className="mt-1 text-xs text-[#EF4444]">{errors.note.message}</p>
+                <p className="mt-1 text-xs text-destructive">{errors.note.message}</p>
               )}
             </div>
 
@@ -478,14 +478,14 @@ export function TransactionModal({
                 type="button"
                 onClick={onClose}
                 disabled={mutation.isPending}
-                className="cursor-pointer rounded-xl border border-[#334155] bg-[#272F42] px-4 py-2.5 text-sm font-medium text-[#F8FAFC] hover:bg-[#334155] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] disabled:opacity-50"
+                className="cursor-pointer rounded-xl border border-border bg-muted px-4 py-2.5 text-sm font-medium text-foreground hover:bg-border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               >
                 Hủy
               </button>
               <button
                 type="submit"
                 disabled={mutation.isPending}
-                className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] focus:ring-offset-2 focus:ring-offset-[#222735] disabled:opacity-50"
+                className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card disabled:opacity-50"
               >
                 {mutation.isPending && (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

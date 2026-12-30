@@ -4,7 +4,7 @@ import { MARKDOWN_CONVERTER } from './application/interfaces/markdown-converter.
 import { StatementMarkdownParserService } from './application/services/statement-markdown-parser.service';
 import { ImportStatementUseCase } from './application/use-cases/import-statement.use-case';
 import { ParsePdfStatementUseCase } from './application/use-cases/parse-pdf-statement.use-case';
-import { MarkitdownConverterService } from './infrastructure/services/markitdown-converter.service';
+import { PdfplumberConverterService } from './infrastructure/services/pdfplumber-converter.service';
 import { StatementsController } from './presentation/controllers/statements.controller';
 
 @Module({
@@ -16,7 +16,7 @@ import { StatementsController } from './presentation/controllers/statements.cont
     ImportStatementUseCase,
     {
       provide: MARKDOWN_CONVERTER,
-      useClass: MarkitdownConverterService,
+      useClass: PdfplumberConverterService,
     },
   ],
 })

@@ -2,8 +2,8 @@
 FROM node:24-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN apk add --no-cache python3 py3-pip \
-  && pip3 install --no-cache-dir --break-system-packages "markitdown[pdf]"
+RUN apk add --no-cache python3 py3-pip py3-pillow py3-cryptography \
+  && pip3 install --no-cache-dir --break-system-packages pdfplumber
 RUN corepack enable
 WORKDIR /usr/src/app
 

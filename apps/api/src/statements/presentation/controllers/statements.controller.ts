@@ -53,11 +53,11 @@ export class StatementsController {
       },
     },
   })
-  @ApiOperation({ summary: 'Upload a PDF bank statement, convert via markitdown, and detect transactions' })
+  @ApiOperation({ summary: 'Upload a PDF bank statement, convert via pdfplumber, and detect transactions' })
   @ApiResponse({ status: 201, description: 'PDF parsed successfully.' })
   @ApiResponse({ status: 400, description: 'Invalid PDF file or wallet.' })
   @ApiResponse({ status: 413, description: 'PDF file exceeds 10MB limit.' })
-  @ApiResponse({ status: 503, description: 'markitdown converter is unavailable.' })
+  @ApiResponse({ status: 503, description: 'pdfplumber converter is unavailable.' })
   async parsePdf(
     @CurrentUser('userId') userId: string,
     @UploadedFile() file: UploadedStatementFile | undefined,

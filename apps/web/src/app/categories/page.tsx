@@ -143,16 +143,16 @@ function CategoryFormModal({
       aria-modal="true"
       aria-labelledby="category-modal-title"
     >
-      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#222735] border border-[#334155] p-5 sm:p-6 shadow-2xl">
+      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-card border border-border p-5 sm:p-6 shadow-2xl">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="category-modal-title" className="text-lg font-bold text-[#F8FAFC]">
+          <h2 id="category-modal-title" className="text-lg font-bold text-foreground">
             {isEditing ? 'Chỉnh sửa danh mục' : 'Tạo danh mục mới'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="cursor-pointer rounded-lg p-1.5 text-[#94A3B8] hover:bg-[#272F42] hover:text-[#F8FAFC] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+            className="cursor-pointer rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -161,7 +161,7 @@ function CategoryFormModal({
         {apiError && (
           <div
             role="alert"
-            className="mt-4 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#FCA5A5]"
+            className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
           >
             {apiError}
           </div>
@@ -175,28 +175,28 @@ function CategoryFormModal({
           className="mt-5 space-y-4"
         >
           <div>
-            <label htmlFor="category-name" className="block text-sm font-medium text-[#F8FAFC]">
-              Tên danh mục <span className="text-[#EF4444]">*</span>
+            <label htmlFor="category-name" className="block text-sm font-medium text-foreground">
+              Tên danh mục <span className="text-destructive">*</span>
             </label>
             <input
               id="category-name"
               type="text"
               placeholder="Ví dụ: Cà phê, Tiền thưởng..."
               {...register('name')}
-              className="mt-1.5 block w-full rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+              className="mt-1.5 block w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
             />
-            {errors.name && <p className="mt-1 text-xs text-[#EF4444]">{errors.name.message}</p>}
+            {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name.message}</p>}
           </div>
 
           {!isEditing && (
             <div>
-              <label htmlFor="category-type" className="block text-sm font-medium text-[#F8FAFC]">
-                Loại danh mục <span className="text-[#EF4444]">*</span>
+              <label htmlFor="category-type" className="block text-sm font-medium text-foreground">
+                Loại danh mục <span className="text-destructive">*</span>
               </label>
               <select
                 id="category-type"
                 {...register('type')}
-                className="mt-1.5 block w-full cursor-pointer rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+                className="mt-1.5 block w-full cursor-pointer rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
               >
                 <option value={CategoryType.EXPENSE}>Chi tiêu</option>
                 <option value={CategoryType.INCOME}>Thu nhập</option>
@@ -205,7 +205,7 @@ function CategoryFormModal({
           )}
 
           <div>
-            <span className="block text-sm font-medium text-[#F8FAFC]">Biểu tượng</span>
+            <span className="block text-sm font-medium text-foreground">Biểu tượng</span>
             <div className="mt-1.5 grid grid-cols-5 sm:grid-cols-7 gap-2 max-h-40 overflow-y-auto pr-1">
               {CATEGORY_ICON_OPTIONS.map((opt) => {
                 const isSelected = selectedIcon === opt.name;
@@ -216,10 +216,10 @@ function CategoryFormModal({
                     onClick={() => setValue('icon', opt.name)}
                     aria-label={opt.label}
                     title={opt.label}
-                    className={`cursor-pointer flex h-10 w-full items-center justify-center rounded-xl border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+                    className={`cursor-pointer flex h-10 w-full items-center justify-center rounded-xl border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
                       isSelected
-                        ? 'border-[#F59E0B] bg-[#F59E0B]/20 text-[#F59E0B]'
-                        : 'border-[#334155] bg-[#0F172A] text-[#94A3B8] hover:text-[#F8FAFC]'
+                        ? 'border-primary bg-amber-500/20 text-amber-600 dark:text-amber-400'
+                        : 'border-border bg-background text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     <DynamicIcon name={opt.name} className="h-5 w-5" />
@@ -230,7 +230,7 @@ function CategoryFormModal({
           </div>
 
           <div>
-            <span className="block text-sm font-medium text-[#F8FAFC]">Màu sắc</span>
+            <span className="block text-sm font-medium text-foreground">Màu sắc</span>
             <div className="mt-1.5 flex flex-wrap gap-2.5">
               {COLOR_OPTIONS.map((color) => {
                 const isSelected = selectedColor === color;
@@ -240,8 +240,8 @@ function CategoryFormModal({
                     type="button"
                     onClick={() => setValue('color', color)}
                     aria-label={`Chọn màu ${color}`}
-                    className={`cursor-pointer h-8 w-8 rounded-full border-2 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
-                      isSelected ? 'border-white scale-110' : 'border-transparent'
+                    className={`cursor-pointer h-8 w-8 rounded-full border-2 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
+                      isSelected ? 'border-foreground scale-110' : 'border-transparent'
                     }`}
                     style={{ backgroundColor: color }}
                   />
@@ -255,14 +255,14 @@ function CategoryFormModal({
               type="button"
               onClick={onClose}
               disabled={mutation.isPending}
-              className="cursor-pointer rounded-xl border border-[#334155] bg-[#272F42] px-4 py-2.5 text-sm font-medium text-[#F8FAFC] hover:bg-[#334155] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+              className="cursor-pointer rounded-xl border border-border bg-muted px-4 py-2.5 text-sm font-medium text-foreground hover:bg-border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
             >
               Hủy
             </button>
             <button
               type="submit"
               disabled={mutation.isPending}
-              className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] disabled:opacity-50"
+              className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
             >
               {mutation.isPending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {isEditing ? 'Lưu thay đổi' : 'Tạo danh mục'}
@@ -334,8 +334,8 @@ function CategoriesContent() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">Danh mục thu chi</h1>
-          <p className="mt-1 text-sm text-[#94A3B8]">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Danh mục thu chi</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             Tùy chỉnh danh mục chi tiêu và thu nhập theo nhu cầu cá nhân.
           </p>
         </div>
@@ -346,7 +346,7 @@ function CategoriesContent() {
             setEditingCategory(null);
             setIsModalOpen(true);
           }}
-          className="cursor-pointer self-start sm:self-auto inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+          className="cursor-pointer self-start sm:self-auto inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Tạo danh mục
@@ -355,14 +355,14 @@ function CategoriesContent() {
 
       {/* Tabs & Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-[#334155] bg-[#222735] p-1">
+        <div className="inline-flex rounded-xl border border-border bg-card p-1">
           <button
             type="button"
             onClick={() => setActiveTab(CategoryType.EXPENSE)}
-            className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+            className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
               activeTab === CategoryType.EXPENSE
-                ? 'bg-[#EF4444]/20 text-[#EF4444]'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                ? 'bg-destructive/15 text-destructive'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Chi tiêu
@@ -370,22 +370,22 @@ function CategoriesContent() {
           <button
             type="button"
             onClick={() => setActiveTab(CategoryType.INCOME)}
-            className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+            className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
               activeTab === CategoryType.INCOME
-                ? 'bg-[#10B981]/20 text-[#10B981]'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                ? 'bg-income/15 text-income'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             Thu nhập
           </button>
         </div>
 
-        <label className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-[#334155] bg-[#222735] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC]">
+        <label className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground">
           <input
             type="checkbox"
             checked={includeArchived}
             onChange={(e) => setIncludeArchived(e.target.checked)}
-            className="h-4 w-4 rounded border-[#334155] bg-[#0F172A] accent-[#F59E0B]"
+            className="h-4 w-4 rounded border-border bg-background accent-amber-500"
           />
           Hiện danh mục đã lưu trữ
         </label>
@@ -394,7 +394,7 @@ function CategoriesContent() {
       {actionError && (
         <div
           role="alert"
-          className="rounded-2xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 text-sm text-[#FCA5A5]"
+          className="rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-red-700 dark:text-red-300"
         >
           {actionError}
         </div>
@@ -403,7 +403,7 @@ function CategoriesContent() {
       {isError && (
         <div
           role="alert"
-          className="rounded-2xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 text-sm text-[#FCA5A5]"
+          className="rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-red-700 dark:text-red-300"
         >
           {getErrorMessage(error, 'Không thể tải danh sách danh mục.')}
         </div>
@@ -411,15 +411,15 @@ function CategoriesContent() {
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-8 w-8 animate-spin text-[#F59E0B]" aria-hidden="true" />
+          <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-[#334155] bg-[#222735] p-12 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#272F42] text-[#F59E0B] mb-3">
+        <div className="rounded-2xl border border-border bg-card p-12 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-amber-600 dark:text-amber-400 mb-3">
             <Tags className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="text-base font-semibold text-[#F8FAFC]">Chưa có danh mục nào</p>
-          <p className="mt-1 text-sm text-[#94A3B8]">
+          <p className="text-base font-semibold text-foreground">Chưa có danh mục nào</p>
+          <p className="mt-1 text-sm text-muted-foreground">
             Tạo danh mục mới để phân loại các khoản{' '}
             {activeTab === CategoryType.EXPENSE ? 'chi tiêu' : 'thu nhập'} của bạn.
           </p>
@@ -431,10 +431,10 @@ function CategoriesContent() {
             return (
               <div
                 key={cat.id}
-                className={`rounded-2xl border bg-[#222735] p-4 flex items-center justify-between gap-3 transition-colors duration-200 ${
+                className={`rounded-2xl border bg-card p-4 flex items-center justify-between gap-3 transition-colors duration-200 ${
                   cat.archived
-                    ? 'border-[#334155]/60 opacity-70'
-                    : 'border-[#334155] hover:border-[#475569]'
+                    ? 'border-border/60 opacity-70'
+                    : 'border-border hover:border-muted-foreground/50'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -445,15 +445,15 @@ function CategoriesContent() {
                     <DynamicIcon name={cat.icon} className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-[#F8FAFC]">{cat.name}</p>
+                    <p className="truncate text-sm font-semibold text-foreground">{cat.name}</p>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
                       {cat.isDefault && (
-                        <span className="rounded-md bg-[#F59E0B]/15 px-2 py-0.5 text-[11px] font-medium text-[#F59E0B]">
+                        <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400">
                           Mặc định
                         </span>
                       )}
                       {cat.archived && (
-                        <span className="rounded-md bg-[#272F42] px-2 py-0.5 text-[11px] font-medium text-[#94A3B8]">
+                        <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                           Đã lưu trữ
                         </span>
                       )}
@@ -469,7 +469,7 @@ function CategoriesContent() {
                       setIsModalOpen(true);
                     }}
                     aria-label={`Sửa danh mục ${cat.name}`}
-                    className="cursor-pointer rounded-lg border border-[#334155] bg-[#0F172A] p-2 text-[#94A3B8] hover:border-[#F59E0B] hover:text-[#F59E0B] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+                    className="cursor-pointer rounded-lg border border-border bg-background p-2 text-muted-foreground hover:border-primary hover:text-amber-600 dark:hover:text-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                   >
                     <Pencil className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -480,7 +480,7 @@ function CategoriesContent() {
                       disabled={restoreMutation.isPending}
                       onClick={() => restoreMutation.mutate(cat.id)}
                       aria-label={`Khôi phục danh mục ${cat.name}`}
-                      className="cursor-pointer rounded-lg border border-[#334155] bg-[#0F172A] p-2 text-[#94A3B8] hover:border-[#10B981] hover:text-[#10B981] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+                      className="cursor-pointer rounded-lg border border-border bg-background p-2 text-muted-foreground hover:border-income hover:text-income transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                     >
                       <ArchiveRestore className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -492,7 +492,7 @@ function CategoriesContent() {
                         setArchivingCategory(cat);
                       }}
                       aria-label={`Lưu trữ danh mục ${cat.name}`}
-                      className="cursor-pointer rounded-lg border border-[#334155] bg-[#0F172A] p-2 text-[#94A3B8] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+                      className="cursor-pointer rounded-lg border border-border bg-background p-2 text-muted-foreground hover:border-destructive hover:text-destructive transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                     >
                       <Archive className="h-4 w-4" aria-hidden="true" />
                     </button>

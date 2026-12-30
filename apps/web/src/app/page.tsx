@@ -70,32 +70,32 @@ function DashboardContent() {
       {/* Header & Month Selector */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Tổng quan tài chính
           </h1>
-          <p className="mt-1 text-sm text-[#94A3B8]">
-            Xin chào, <span className="font-medium text-[#F8FAFC]">{user.displayName}</span>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Xin chào, <span className="font-medium text-foreground">{user.displayName}</span>
           </p>
         </div>
 
         <div className="flex items-center justify-between sm:justify-end gap-3">
-          <div className="inline-flex items-center rounded-xl border border-[#334155] bg-[#222735] p-1">
+          <div className="inline-flex items-center rounded-xl border border-border bg-card p-1">
             <button
               type="button"
               onClick={() => setMonth((prev) => shiftMonth(prev, -1))}
               aria-label="Tháng trước"
-              className="cursor-pointer rounded-lg p-1.5 text-[#94A3B8] hover:bg-[#272F42] hover:text-[#F8FAFC] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+              className="cursor-pointer rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
-            <span className="min-w-[130px] text-center text-sm font-semibold text-[#F8FAFC]">
+            <span className="min-w-[130px] text-center text-sm font-semibold text-foreground">
               {formatMonthLabel(month)}
             </span>
             <button
               type="button"
               onClick={() => setMonth((prev) => shiftMonth(prev, 1))}
               aria-label="Tháng sau"
-              className="cursor-pointer rounded-lg p-1.5 text-[#94A3B8] hover:bg-[#272F42] hover:text-[#F8FAFC] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+              className="cursor-pointer rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -104,7 +104,7 @@ function DashboardContent() {
           <button
             type="button"
             onClick={() => openCreateTransaction()}
-            className="hidden sm:inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+            className="hidden sm:inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Ghi giao dịch
@@ -115,13 +115,13 @@ function DashboardContent() {
       {isError && (
         <div
           role="alert"
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 text-sm text-[#FCA5A5]"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-red-700 dark:text-red-300"
         >
           <span>{getErrorMessage(error, 'Không thể tải dữ liệu tổng quan.')}</span>
           <button
             type="button"
             onClick={() => refetch()}
-            className="cursor-pointer self-start sm:self-auto rounded-lg border border-[#EF4444]/50 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#EF4444]/20 transition-colors duration-200"
+            className="cursor-pointer self-start sm:self-auto rounded-lg border border-destructive/50 px-3 py-1.5 text-xs font-semibold text-red-700 dark:text-white hover:bg-destructive/20 transition-colors duration-200"
           >
             Thử lại
           </button>
@@ -130,66 +130,66 @@ function DashboardContent() {
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-8 w-8 animate-spin text-[#F59E0B]" aria-hidden="true" />
+          <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
         </div>
       ) : (
         <>
           {/* 4 KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="rounded-2xl border border-[#334155] bg-[#222735] p-5 transition-colors duration-200 hover:border-[#475569]">
+            <div className="rounded-2xl border border-border bg-card p-5 transition-colors duration-200 hover:border-muted-foreground/50">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">
+                <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                   Tổng số dư các ví
                 </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F59E0B]/15 text-[#F59E0B]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
                   <Wallet className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-3 text-2xl font-bold text-[#F8FAFC] tabular-nums">
+              <p className="mt-3 text-2xl font-bold text-foreground tabular-nums">
                 {formatCurrency(summary?.totalBalance ?? 0)}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#334155] bg-[#222735] p-5 transition-colors duration-200 hover:border-[#475569]">
+            <div className="rounded-2xl border border-border bg-card p-5 transition-colors duration-200 hover:border-muted-foreground/50">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">
+                <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                   Tổng Thu trong tháng
                 </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#10B981]/15 text-[#10B981]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-income/15 text-income">
                   <ArrowDownLeft className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-3 text-2xl font-bold text-[#10B981] tabular-nums">
+              <p className="mt-3 text-2xl font-bold text-income tabular-nums">
                 +{formatCurrency(summary?.totalIncome ?? 0)}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#334155] bg-[#222735] p-5 transition-colors duration-200 hover:border-[#475569]">
+            <div className="rounded-2xl border border-border bg-card p-5 transition-colors duration-200 hover:border-muted-foreground/50">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">
+                <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                   Tổng Chi trong tháng
                 </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EF4444]/15 text-[#EF4444]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-destructive/15 text-destructive">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-3 text-2xl font-bold text-[#EF4444] tabular-nums">
+              <p className="mt-3 text-2xl font-bold text-destructive tabular-nums">
                 -{formatCurrency(summary?.totalExpense ?? 0)}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#334155] bg-[#222735] p-5 transition-colors duration-200 hover:border-[#475569]">
+            <div className="rounded-2xl border border-border bg-card p-5 transition-colors duration-200 hover:border-muted-foreground/50">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">
+                <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                   Chênh lệch (Thu - Chi)
                 </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#8B5CF6]/15 text-[#C4B5FD]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/15 text-violet-700 dark:text-violet-300">
                   <Scale className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
               <p
                 className={`mt-3 text-2xl font-bold tabular-nums ${
-                  (summary?.netIncome ?? 0) >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'
+                  (summary?.netIncome ?? 0) >= 0 ? 'text-income' : 'text-destructive'
                 }`}
               >
                 {(summary?.netIncome ?? 0) > 0 ? '+' : ''}
@@ -201,19 +201,19 @@ function DashboardContent() {
           {/* Chart + Recent Transactions */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Category Breakdown */}
-            <section className="lg:col-span-7 rounded-2xl border border-[#334155] bg-[#222735] p-5 sm:p-6">
+            <section className="lg:col-span-7 rounded-2xl border border-border bg-card p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                <h2 className="text-base font-semibold text-[#F8FAFC]">
+                <h2 className="text-base font-semibold text-foreground">
                   Cơ cấu theo danh mục
                 </h2>
-                <div className="inline-flex rounded-xl border border-[#334155] bg-[#0F172A] p-1">
+                <div className="inline-flex rounded-xl border border-border bg-background p-1">
                   <button
                     type="button"
                     onClick={() => setChartMode('EXPENSE')}
-                    className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+                    className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
                       chartMode === 'EXPENSE'
-                        ? 'bg-[#EF4444]/20 text-[#EF4444]'
-                        : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                        ? 'bg-destructive/15 text-destructive'
+                        : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     Chi tiêu
@@ -221,10 +221,10 @@ function DashboardContent() {
                   <button
                     type="button"
                     onClick={() => setChartMode('INCOME')}
-                    className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+                    className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
                       chartMode === 'INCOME'
-                        ? 'bg-[#10B981]/20 text-[#10B981]'
-                        : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                        ? 'bg-income/15 text-income'
+                        : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     Thu nhập
@@ -240,14 +240,14 @@ function DashboardContent() {
             </section>
 
             {/* Recent Transactions */}
-            <section className="lg:col-span-5 rounded-2xl border border-[#334155] bg-[#222735] p-5 sm:p-6 flex flex-col">
+            <section className="lg:col-span-5 rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <h2 className="text-base font-semibold text-[#F8FAFC]">
+                <h2 className="text-base font-semibold text-foreground">
                   Giao dịch gần nhất
                 </h2>
                 <Link
                   href="/transactions"
-                  className="cursor-pointer inline-flex items-center gap-1 text-xs font-semibold text-[#F59E0B] hover:text-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] rounded"
+                  className="cursor-pointer inline-flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring rounded"
                 >
                   Xem tất cả
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -256,28 +256,28 @@ function DashboardContent() {
 
               {!summary?.recentTransactions || summary.recentTransactions.length === 0 ? (
                 <div className="flex-1 flex flex-col items-center justify-center py-10 text-center">
-                  <p className="text-sm font-medium text-[#F8FAFC]">
+                  <p className="text-sm font-medium text-foreground">
                     Chưa có giao dịch nào
                   </p>
-                  <p className="mt-1 text-xs text-[#94A3B8]">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Bắt đầu ghi thu chi để theo dõi dòng tiền của bạn.
                   </p>
                   <button
                     type="button"
                     onClick={() => openCreateTransaction()}
-                    className="mt-4 cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+                    className="mt-4 cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     Ghi giao dịch
                   </button>
                 </div>
               ) : (
-                <div className="divide-y divide-[#334155]">
+                <div className="divide-y divide-border">
                   {summary.recentTransactions.map((tx) => {
                     const isTransfer = tx.type === TransactionType.TRANSFER;
                     const isIncome = tx.type === TransactionType.INCOME;
                     const color = isTransfer
-                      ? '#38BDF8'
+                      ? '#0EA5E9'
                       : tx.categoryColor || (isIncome ? '#10B981' : '#EF4444');
 
                     return (
@@ -285,7 +285,7 @@ function DashboardContent() {
                         key={tx.id}
                         type="button"
                         onClick={() => openEditTransaction(tx)}
-                        className="cursor-pointer w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-[#272F42]/60 -mx-2 px-2 rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+                        className="cursor-pointer w-full flex items-center justify-between gap-3 py-3 text-left hover:bg-muted/60 -mx-2 px-2 rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <span
@@ -299,10 +299,10 @@ function DashboardContent() {
                             )}
                           </span>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-[#F8FAFC]">
+                            <p className="truncate text-sm font-medium text-foreground">
                               {isTransfer ? 'Chuyển khoản' : tx.categoryName || 'Danh mục'}
                             </p>
-                            <p className="truncate text-xs text-[#94A3B8]">
+                            <p className="truncate text-xs text-muted-foreground">
                               {isTransfer
                                 ? `${tx.walletName} → ${tx.toWalletName ?? ''}`
                                 : tx.walletName}
@@ -315,10 +315,10 @@ function DashboardContent() {
                         <span
                           className={`shrink-0 text-sm font-semibold tabular-nums ${
                             isTransfer
-                              ? 'text-[#38BDF8]'
+                              ? 'text-transfer'
                               : isIncome
-                                ? 'text-[#10B981]'
-                                : 'text-[#EF4444]'
+                                ? 'text-income'
+                                : 'text-destructive'
                           }`}
                         >
                           {isIncome ? '+' : isTransfer ? '' : '-'}

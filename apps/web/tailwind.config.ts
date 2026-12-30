@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -13,6 +14,7 @@ const config: Config = {
       },
       colors: {
         background: 'var(--color-background)',
+        surface: 'var(--color-surface)',
         foreground: 'var(--color-foreground)',
         card: {
           DEFAULT: 'var(--color-card)',

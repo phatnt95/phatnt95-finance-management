@@ -160,16 +160,16 @@ function WalletFormModal({
       aria-modal="true"
       aria-labelledby="wallet-modal-title"
     >
-      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#222735] border border-[#334155] p-5 sm:p-6 shadow-2xl">
+      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-card border border-border p-5 sm:p-6 shadow-2xl">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="wallet-modal-title" className="text-lg font-bold text-[#F8FAFC]">
+          <h2 id="wallet-modal-title" className="text-lg font-bold text-foreground">
             {isEditing ? 'Chỉnh sửa ví' : 'Tạo ví mới'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="cursor-pointer rounded-lg p-1.5 text-[#94A3B8] hover:bg-[#272F42] hover:text-[#F8FAFC] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+            className="cursor-pointer rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -178,7 +178,7 @@ function WalletFormModal({
         {apiError && (
           <div
             role="alert"
-            className="mt-4 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#FCA5A5]"
+            className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
           >
             {apiError}
           </div>
@@ -192,27 +192,27 @@ function WalletFormModal({
           className="mt-5 space-y-4"
         >
           <div>
-            <label htmlFor="wallet-name" className="block text-sm font-medium text-[#F8FAFC]">
-              Tên ví <span className="text-[#EF4444]">*</span>
+            <label htmlFor="wallet-name" className="block text-sm font-medium text-foreground">
+              Tên ví <span className="text-destructive">*</span>
             </label>
             <input
               id="wallet-name"
               type="text"
               placeholder="Ví dụ: Tiền mặt, Vietcombank..."
               {...register('name')}
-              className="mt-1.5 block w-full rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+              className="mt-1.5 block w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
             />
-            {errors.name && <p className="mt-1 text-xs text-[#EF4444]">{errors.name.message}</p>}
+            {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name.message}</p>}
           </div>
 
           <div>
-            <label htmlFor="wallet-type" className="block text-sm font-medium text-[#F8FAFC]">
-              Loại ví <span className="text-[#EF4444]">*</span>
+            <label htmlFor="wallet-type" className="block text-sm font-medium text-foreground">
+              Loại ví <span className="text-destructive">*</span>
             </label>
             <select
               id="wallet-type"
               {...register('type')}
-              className="mt-1.5 block w-full cursor-pointer rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+              className="mt-1.5 block w-full cursor-pointer rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
             >
               {Object.values(WalletType).map((type) => (
                 <option key={type} value={type}>
@@ -224,7 +224,7 @@ function WalletFormModal({
 
           {!isEditing && (
             <div>
-              <label htmlFor="wallet-balance" className="block text-sm font-medium text-[#F8FAFC]">
+              <label htmlFor="wallet-balance" className="block text-sm font-medium text-foreground">
                 Số dư ban đầu (VND)
               </label>
               <input
@@ -233,16 +233,16 @@ function WalletFormModal({
                 step={1}
                 placeholder="0"
                 {...register('initialBalance')}
-                className="mt-1.5 block w-full rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#64748B] focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/30"
+                className="mt-1.5 block w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
               />
               {errors.initialBalance && (
-                <p className="mt-1 text-xs text-[#EF4444]">{errors.initialBalance.message}</p>
+                <p className="mt-1 text-xs text-destructive">{errors.initialBalance.message}</p>
               )}
             </div>
           )}
 
           <div>
-            <span className="block text-sm font-medium text-[#F8FAFC]">Biểu tượng</span>
+            <span className="block text-sm font-medium text-foreground">Biểu tượng</span>
             <div className="mt-1.5 flex flex-wrap gap-2">
               {WALLET_ICON_OPTIONS.map((opt) => {
                 const isSelected = selectedIcon === opt.name;
@@ -252,10 +252,10 @@ function WalletFormModal({
                     type="button"
                     onClick={() => setValue('icon', opt.name)}
                     aria-label={opt.label}
-                    className={`cursor-pointer flex h-10 w-10 items-center justify-center rounded-xl border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+                    className={`cursor-pointer flex h-10 w-10 items-center justify-center rounded-xl border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
                       isSelected
-                        ? 'border-[#F59E0B] bg-[#F59E0B]/20 text-[#F59E0B]'
-                        : 'border-[#334155] bg-[#0F172A] text-[#94A3B8] hover:text-[#F8FAFC]'
+                        ? 'border-primary bg-amber-500/20 text-amber-600 dark:text-amber-400'
+                        : 'border-border bg-background text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     <DynamicIcon name={opt.name} className="h-5 w-5" />
@@ -266,7 +266,7 @@ function WalletFormModal({
           </div>
 
           <div>
-            <span className="block text-sm font-medium text-[#F8FAFC]">Màu sắc</span>
+            <span className="block text-sm font-medium text-foreground">Màu sắc</span>
             <div className="mt-1.5 flex flex-wrap gap-2.5">
               {COLOR_OPTIONS.map((color) => {
                 const isSelected = selectedColor === color;
@@ -276,8 +276,8 @@ function WalletFormModal({
                     type="button"
                     onClick={() => setValue('color', color)}
                     aria-label={`Chọn màu ${color}`}
-                    className={`cursor-pointer h-8 w-8 rounded-full border-2 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
-                      isSelected ? 'border-white scale-110' : 'border-transparent'
+                    className={`cursor-pointer h-8 w-8 rounded-full border-2 transition-transform duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
+                      isSelected ? 'border-foreground scale-110' : 'border-transparent'
                     }`}
                     style={{ backgroundColor: color }}
                   />
@@ -291,14 +291,14 @@ function WalletFormModal({
               type="button"
               onClick={onClose}
               disabled={mutation.isPending}
-              className="cursor-pointer rounded-xl border border-[#334155] bg-[#272F42] px-4 py-2.5 text-sm font-medium text-[#F8FAFC] hover:bg-[#334155] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+              className="cursor-pointer rounded-xl border border-border bg-muted px-4 py-2.5 text-sm font-medium text-foreground hover:bg-border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
             >
               Hủy
             </button>
             <button
               type="submit"
               disabled={mutation.isPending}
-              className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] disabled:opacity-50"
+              className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
             >
               {mutation.isPending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {isEditing ? 'Lưu thay đổi' : 'Tạo ví'}
@@ -367,22 +367,22 @@ function WalletsContent() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">Ví & Tài khoản</h1>
-          <p className="mt-1 text-sm text-[#94A3B8]">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Ví & Tài khoản</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             Tổng số dư khả dụng:{' '}
-            <span className="font-bold text-[#F59E0B] tabular-nums">
+            <span className="font-bold text-amber-600 dark:text-amber-400 tabular-nums">
               {formatCurrency(walletList?.totalBalance ?? 0)}
             </span>
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-[#334155] bg-[#222735] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC]">
+          <label className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground">
             <input
               type="checkbox"
               checked={includeArchived}
               onChange={(e) => setIncludeArchived(e.target.checked)}
-              className="h-4 w-4 rounded border-[#334155] bg-[#0F172A] accent-[#F59E0B]"
+              className="h-4 w-4 rounded border-border bg-background accent-amber-500"
             />
             Hiện ví đã lưu trữ
           </label>
@@ -393,7 +393,7 @@ function WalletsContent() {
               setEditingWallet(null);
               setIsModalOpen(true);
             }}
-            className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+            className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Tạo ví mới
@@ -404,7 +404,7 @@ function WalletsContent() {
       {actionError && (
         <div
           role="alert"
-          className="rounded-2xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 text-sm text-[#FCA5A5]"
+          className="rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-red-700 dark:text-red-300"
         >
           {actionError}
         </div>
@@ -413,7 +413,7 @@ function WalletsContent() {
       {isError && (
         <div
           role="alert"
-          className="rounded-2xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 text-sm text-[#FCA5A5]"
+          className="rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-red-700 dark:text-red-300"
         >
           {getErrorMessage(error, 'Không thể tải danh sách ví.')}
         </div>
@@ -421,15 +421,15 @@ function WalletsContent() {
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-8 w-8 animate-spin text-[#F59E0B]" aria-hidden="true" />
+          <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
         </div>
       ) : wallets.length === 0 ? (
-        <div className="rounded-2xl border border-[#334155] bg-[#222735] p-12 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#272F42] text-[#F59E0B] mb-3">
+        <div className="rounded-2xl border border-border bg-card p-12 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-amber-600 dark:text-amber-400 mb-3">
             <WalletIcon className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="text-base font-semibold text-[#F8FAFC]">Chưa có ví nào</p>
-          <p className="mt-1 text-sm text-[#94A3B8]">
+          <p className="text-base font-semibold text-foreground">Chưa có ví nào</p>
+          <p className="mt-1 text-sm text-muted-foreground">
             Tạo ví tiền mặt, tài khoản ngân hàng hoặc ví điện tử để bắt đầu quản lý.
           </p>
           <button
@@ -438,7 +438,7 @@ function WalletsContent() {
               setEditingWallet(null);
               setIsModalOpen(true);
             }}
-            className="mt-4 cursor-pointer inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+            className="mt-4 cursor-pointer inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Tạo ví mới
@@ -451,10 +451,10 @@ function WalletsContent() {
             return (
               <div
                 key={w.id}
-                className={`rounded-2xl border bg-[#222735] p-5 flex flex-col justify-between transition-colors duration-200 ${
+                className={`rounded-2xl border bg-card p-5 flex flex-col justify-between transition-colors duration-200 ${
                   w.archived
-                    ? 'border-[#334155]/60 opacity-70'
-                    : 'border-[#334155] hover:border-[#475569]'
+                    ? 'border-border/60 opacity-70'
+                    : 'border-border hover:border-muted-foreground/50'
                 }`}
               >
                 <div>
@@ -467,23 +467,23 @@ function WalletsContent() {
                         <DynamicIcon name={w.icon || 'Wallet'} className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
-                        <h2 className="truncate text-base font-semibold text-[#F8FAFC]">{w.name}</h2>
-                        <p className="text-xs text-[#94A3B8]">{WALLET_TYPE_LABELS[w.type]}</p>
+                        <h2 className="truncate text-base font-semibold text-foreground">{w.name}</h2>
+                        <p className="text-xs text-muted-foreground">{WALLET_TYPE_LABELS[w.type]}</p>
                       </div>
                     </div>
 
                     {w.archived && (
-                      <span className="shrink-0 rounded-md bg-[#272F42] px-2 py-0.5 text-[11px] font-medium text-[#94A3B8]">
+                      <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                         Đã lưu trữ
                       </span>
                     )}
                   </div>
 
                   <div className="mt-5">
-                    <p className="text-xs text-[#94A3B8]">Số dư hiện tại</p>
+                    <p className="text-xs text-muted-foreground">Số dư hiện tại</p>
                     <p
                       className={`mt-1 text-2xl font-bold tabular-nums ${
-                        w.balance < 0 ? 'text-[#EF4444]' : 'text-[#F8FAFC]'
+                        w.balance < 0 ? 'text-destructive' : 'text-foreground'
                       }`}
                     >
                       {formatCurrency(w.balance)}
@@ -491,17 +491,17 @@ function WalletsContent() {
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#334155] flex items-center justify-between gap-2">
+                <div className="mt-5 pt-4 border-t border-border flex items-center justify-between gap-2">
                   {!w.archived ? (
                     <button
                       type="button"
                       onClick={() => openCreateTransaction(w.id)}
-                      className="cursor-pointer text-xs font-semibold text-[#F59E0B] hover:text-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] rounded"
+                      className="cursor-pointer text-xs font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring rounded"
                     >
                       + Ghi giao dịch
                     </button>
                   ) : (
-                    <span className="text-xs text-[#64748B]">Không thể ghi giao dịch</span>
+                    <span className="text-xs text-muted-foreground">Không thể ghi giao dịch</span>
                   )}
 
                   <div className="flex items-center gap-1.5">
@@ -512,7 +512,7 @@ function WalletsContent() {
                         setIsModalOpen(true);
                       }}
                       aria-label={`Sửa ví ${w.name}`}
-                      className="cursor-pointer rounded-lg border border-[#334155] bg-[#0F172A] p-2 text-[#94A3B8] hover:border-[#F59E0B] hover:text-[#F59E0B] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+                      className="cursor-pointer rounded-lg border border-border bg-background p-2 text-muted-foreground hover:border-primary hover:text-amber-600 dark:hover:text-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                     >
                       <Pencil className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -523,7 +523,7 @@ function WalletsContent() {
                         disabled={restoreMutation.isPending}
                         onClick={() => restoreMutation.mutate(w.id)}
                         aria-label={`Khôi phục ví ${w.name}`}
-                        className="cursor-pointer rounded-lg border border-[#334155] bg-[#0F172A] p-2 text-[#94A3B8] hover:border-[#10B981] hover:text-[#10B981] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+                        className="cursor-pointer rounded-lg border border-border bg-background p-2 text-muted-foreground hover:border-income hover:text-income transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                       >
                         <ArchiveRestore className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -535,7 +535,7 @@ function WalletsContent() {
                           setArchivingWallet(w);
                         }}
                         aria-label={`Lưu trữ ví ${w.name}`}
-                        className="cursor-pointer rounded-lg border border-[#334155] bg-[#0F172A] p-2 text-[#94A3B8] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+                        className="cursor-pointer rounded-lg border border-border bg-background p-2 text-muted-foreground hover:border-destructive hover:text-destructive transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                       >
                         <Archive className="h-4 w-4" aria-hidden="true" />
                       </button>

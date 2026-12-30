@@ -15,6 +15,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
+import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { TransactionModal } from '@/components/TransactionModal';
 
 interface AppShellContextValue {
@@ -118,30 +119,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (hasToken !== true || isLoading || !user) {
     return (
-      <div className="min-h-screen bg-[#0F172A] flex flex-col items-center justify-center gap-3">
-        <Loader2 className="h-8 w-8 animate-spin text-[#F59E0B]" aria-hidden="true" />
-        <p className="text-sm text-[#94A3B8]">Đang tải dữ liệu...</p>
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-3">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
+        <p className="text-sm text-muted-foreground">Đang tải dữ liệu...</p>
       </div>
     );
   }
 
   return (
     <AppShellContext.Provider value={{ user, openCreateTransaction, openEditTransaction }}>
-      <div className="min-h-screen bg-[#0F172A] text-[#F8FAFC]">
+      <div className="min-h-screen bg-background text-foreground">
         {/* Desktop Sidebar */}
         <aside
           aria-label="Điều hướng chính"
-          className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-[#161B26] border-r border-[#334155]"
+          className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-surface border-r border-border"
         >
-          <div className="flex h-16 items-center gap-3 px-5 border-b border-[#334155]">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F59E0B] text-[#0F172A] shadow-sm">
+          <div className="flex h-16 items-center gap-3 px-5 border-b border-border">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
               <Wallet className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold tracking-tight text-[#F8FAFC]">
+              <p className="truncate text-sm font-bold tracking-tight text-foreground">
                 Finance Manager
               </p>
-              <p className="truncate text-[11px] text-[#94A3B8]">Quản lý tài chính</p>
+              <p className="truncate text-[11px] text-muted-foreground">Quản lý tài chính</p>
             </div>
           </div>
 
@@ -149,7 +150,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => openCreateTransaction()}
-              className="cursor-pointer w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] focus:ring-offset-2 focus:ring-offset-[#161B26] shadow-sm"
+              className="cursor-pointer w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-surface shadow-sm"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Ghi giao dịch
@@ -165,10 +166,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`cursor-pointer flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] ${
+                  className={`cursor-pointer flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring ${
                     isActive
-                      ? 'bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30'
-                      : 'text-[#94A3B8] hover:bg-[#222735] hover:text-[#F8FAFC] border border-transparent'
+                      ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground border border-transparent'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -178,20 +179,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          <div className="border-t border-[#334155] p-4">
-            <div className="flex items-center gap-3 rounded-xl bg-[#222735] border border-[#334155] p-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#8B5CF6]/20 text-sm font-bold text-[#C4B5FD]">
+          <div className="border-t border-border p-4">
+            <ThemeSwitcher variant="pill" className="mb-3" />
+            <div className="flex items-center gap-3 rounded-xl bg-card border border-border p-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-500/20 text-sm font-bold text-violet-700 dark:text-violet-300">
                 {user.displayName.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-[#F8FAFC]">{user.displayName}</p>
-                <p className="truncate text-xs text-[#94A3B8]">{user.email}</p>
+                <p className="truncate text-sm font-semibold text-foreground">{user.displayName}</p>
+                <p className="truncate text-xs text-muted-foreground">{user.email}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={handleLogout}
-              className="mt-2.5 cursor-pointer w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#334155] bg-transparent px-3 py-2 text-xs font-medium text-[#94A3B8] hover:bg-[#222735] hover:text-[#F8FAFC] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+              className="mt-2.5 cursor-pointer w-full inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-transparent px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
               Đăng xuất
@@ -200,22 +202,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         {/* Mobile Top Header */}
-        <header className="md:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#334155] bg-[#161B26]/95 backdrop-blur-md px-4">
+        <header className="md:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-surface/95 backdrop-blur-md px-4">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F59E0B] text-[#0F172A]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Wallet className="h-4 w-4" aria-hidden="true" />
             </div>
-            <span className="text-sm font-bold text-[#F8FAFC]">Finance Manager</span>
+            <span className="text-sm font-bold text-foreground">Finance Manager</span>
           </Link>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-[#94A3B8] max-w-[120px] truncate">
+            <span className="text-xs font-medium text-muted-foreground max-w-[110px] truncate">
               {user.displayName}
             </span>
+            <ThemeSwitcher variant="icon" />
             <button
               type="button"
               onClick={handleLogout}
               aria-label="Đăng xuất"
-              className="cursor-pointer rounded-lg border border-[#334155] p-1.5 text-[#94A3B8] hover:bg-[#222735] hover:text-[#F8FAFC] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+              className="cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -232,7 +235,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Mobile Bottom Navigation */}
         <nav
           aria-label="Điều hướng di động"
-          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#334155] bg-[#161B26]/95 backdrop-blur-md"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-surface/95 backdrop-blur-md"
         >
           <div className="grid grid-cols-5 items-center h-16 px-1">
             {NAV_ITEMS.slice(0, 2).map((item) => {
@@ -244,7 +247,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   className={`cursor-pointer flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium transition-colors duration-200 ${
-                    isActive ? 'text-[#F59E0B]' : 'text-[#94A3B8]'
+                    isActive ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'
                   }`}
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
@@ -258,7 +261,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => openCreateTransaction()}
                 aria-label="Ghi giao dịch mới"
-                className="cursor-pointer -mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#F59E0B] text-[#0F172A] shadow-lg shadow-amber-500/25 hover:bg-[#FBBF24] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+                className="cursor-pointer -mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-amber-500/25 hover:bg-amber-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <Plus className="h-6 w-6" aria-hidden="true" />
               </button>
@@ -272,7 +275,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   className={`cursor-pointer flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium transition-colors duration-200 ${
-                    isActive ? 'text-[#F59E0B]' : 'text-[#94A3B8]'
+                    isActive ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'
                   }`}
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />

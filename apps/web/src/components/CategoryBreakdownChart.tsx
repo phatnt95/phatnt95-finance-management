@@ -33,13 +33,13 @@ export function CategoryBreakdownChart({
   if (items.length === 0 || totalAmount <= 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#272F42] text-[#94A3B8] mb-3">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground mb-3">
           <PieChart className="h-6 w-6" aria-hidden="true" />
         </div>
-        <p className="text-sm font-medium text-[#F8FAFC]">
+        <p className="text-sm font-medium text-foreground">
           Chưa có dữ liệu {mode === 'EXPENSE' ? 'chi tiêu' : 'thu nhập'} trong tháng này
         </p>
-        <p className="mt-1 text-xs text-[#94A3B8]">
+        <p className="mt-1 text-xs text-muted-foreground">
           Ghi giao dịch mới để xem cơ cấu theo từng danh mục.
         </p>
       </div>
@@ -85,7 +85,7 @@ export function CategoryBreakdownChart({
               cy={center}
               r={radius}
               fill="transparent"
-              stroke="#272F42"
+              stroke="var(--color-muted)"
               strokeWidth={strokeWidth}
             />
             {segments.map((seg) => {
@@ -111,18 +111,18 @@ export function CategoryBreakdownChart({
             })}
           </svg>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-[#94A3B8]">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
               {hoveredItem
                 ? hoveredItem.categoryName
                 : mode === 'EXPENSE'
                   ? 'Tổng chi'
                   : 'Tổng thu'}
             </span>
-            <span className="mt-0.5 text-sm font-bold text-[#F8FAFC] tabular-nums">
+            <span className="mt-0.5 text-sm font-bold text-foreground tabular-nums">
               {formatCurrency(hoveredItem ? hoveredItem.amount : totalAmount)}
             </span>
             {hoveredItem && (
-              <span className="mt-0.5 text-xs font-medium text-[#F59E0B]">
+              <span className="mt-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
                 {hoveredItem.percentage.toFixed(1)}%
               </span>
             )}
@@ -139,7 +139,7 @@ export function CategoryBreakdownChart({
               onMouseEnter={() => setHoveredId(seg.categoryId)}
               onMouseLeave={() => setHoveredId(null)}
               className={`cursor-pointer rounded-xl p-2.5 transition-colors duration-200 ${
-                isActive ? 'bg-[#272F42]' : 'hover:bg-[#272F42]/60'
+                isActive ? 'bg-muted' : 'hover:bg-muted/60'
               }`}
             >
               <div className="flex items-center justify-between gap-3">
@@ -150,20 +150,20 @@ export function CategoryBreakdownChart({
                   >
                     <DynamicIcon name={seg.categoryIcon} className="h-4 w-4" />
                   </span>
-                  <span className="truncate text-sm font-medium text-[#F8FAFC]">
+                  <span className="truncate text-sm font-medium text-foreground">
                     {seg.categoryName}
                   </span>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-sm font-semibold text-[#F8FAFC] tabular-nums">
+                  <span className="text-sm font-semibold text-foreground tabular-nums">
                     {formatCurrency(seg.amount)}
                   </span>
-                  <span className="ml-2 text-xs font-medium text-[#94A3B8] tabular-nums">
+                  <span className="ml-2 text-xs font-medium text-muted-foreground tabular-nums">
                     {seg.percentage.toFixed(1)}%
                   </span>
                 </div>
               </div>
-              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#0F172A]">
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-background">
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{

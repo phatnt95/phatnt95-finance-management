@@ -84,7 +84,7 @@ describe('ParsePdfStatementUseCase', () => {
     expect(result.rawMarkdownPreview).toContain('GrabBike');
   });
 
-  it('returns empty items when markitdown returns empty markdown', async () => {
+  it('returns empty items when pdfplumber returns empty markdown', async () => {
     prisma.wallet.findUnique.mockResolvedValue({
       id: walletId,
       userId,
